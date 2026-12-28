@@ -122,32 +122,7 @@
 #' @export colDataColorMap<-
 #' @export rowDataColorMap
 #' @export rowDataColorMap<-
-#' @aliases class:ExperimentColorMap ExperimentColorMap-class
-#' ExperimentColorMap
-#' assayColorMap colDataColorMap rowDataColorMap
-#' assayColorMap<- colDataColorMap<- rowDataColorMap<-
-#' assays,ExperimentColorMap-method
-#' assays<-,ExperimentColorMap,list-method
-#' assayNames,ExperimentColorMap-method
-#' assayNames<-,ExperimentColorMap,ANY-method
-#' colData,ExperimentColorMap-method
-#' colData<-,ExperimentColorMap,ANY-method
-#' rowData,ExperimentColorMap-method
-#' rowData<-,ExperimentColorMap,ANY-method
-#' assayColorMap,ExperimentColorMap,character-method
-#' assayColorMap,ExperimentColorMap,numeric-method
-#' assayColorMap,ExperimentColorMap,missing-method
-#' assay,ExperimentColorMap,character-method
-#' assay,ExperimentColorMap,numeric-method
-#' colDataColorMap,ExperimentColorMap,character-method
-#' colDataColorMap,ExperimentColorMap,missing-method
-#' rowDataColorMap,ExperimentColorMap,character-method
-#' rowDataColorMap,ExperimentColorMap,missing-method
-#' assayColorMap<-,ExperimentColorMap,character-method
-#' assayColorMap<-,ExperimentColorMap,numeric-method
-#' colDataColorMap<-,ExperimentColorMap,character-method
-#' rowDataColorMap<-,ExperimentColorMap,character-method
-#' show,ExperimentColorMap-method
+#' @aliases class:ExperimentColorMap ExperimentColorMap-class ExperimentColorMap assayColorMap colDataColorMap rowDataColorMap assayColorMap<- colDataColorMap<- rowDataColorMap<- assays,ExperimentColorMap-method assays<-,ExperimentColorMap,list-method assayNames,ExperimentColorMap-method assayNames<-,ExperimentColorMap,ANY-method colData,ExperimentColorMap-method colData<-,ExperimentColorMap,ANY-method rowData,ExperimentColorMap-method rowData<-,ExperimentColorMap,ANY-method assayColorMap,ExperimentColorMap,character-method assayColorMap,ExperimentColorMap,numeric-method assayColorMap,ExperimentColorMap,missing-method assay,ExperimentColorMap,character-method assay,ExperimentColorMap,numeric-method colDataColorMap,ExperimentColorMap,character-method colDataColorMap,ExperimentColorMap,missing-method rowDataColorMap,ExperimentColorMap,character-method rowDataColorMap,ExperimentColorMap,missing-method assayColorMap<-,ExperimentColorMap,character-method assayColorMap<-,ExperimentColorMap,numeric-method colDataColorMap<-,ExperimentColorMap,character-method rowDataColorMap<-,ExperimentColorMap,character-method show,ExperimentColorMap-method
 #'
 #' @examples
 #'
@@ -600,12 +575,12 @@ setMethod(
 #' objects
 #'
 #' This function compares a pair of \linkS4class{ExperimentColorMap} and
-#' \linkS4class{SingleCellExperiment} objects, and examines whether
+#' \linkS4class[SingleCellExperiment]{SingleCellExperiment} objects, and examines whether
 #' all of the \code{assays}, \code{colData}, and \code{rowData} defined
 #' in the ExperimentColorMap object exist in the SingleCellExperiment object.
 #'
 #' @param ecm An \linkS4class{ExperimentColorMap}.
-#' @param se A \linkS4class{SingleCellExperiment}.
+#' @param se A \linkS4class[SingleCellExperiment]{SingleCellExperiment}.
 #'
 #' @return A character vector of incompatibility error messages, if any.
 #'
@@ -707,7 +682,7 @@ checkColormapCompatibility <- function(ecm, se){
 #' This function returns an updated \linkS4class{ExperimentColorMap}
 #' in which colormaps in the \code{assays} slot
 #' are ordered to match the position of their corresponding
-#' assay in the \linkS4class{SingleCellExperiment} object.
+#' assay in the \linkS4class[SingleCellExperiment]{SingleCellExperiment} object.
 #' Assays in the SingleCellExperiment that do not have a match
 #' in the ExperimentColorMap are assigned the appropriate default colormap.
 #'
@@ -748,7 +723,7 @@ checkColormapCompatibility <- function(ecm, se){
 #' }
 #'
 #' @param ecm An \linkS4class{ExperimentColorMap}.
-#' @param se A \linkS4class{SingleCellExperiment}.
+#' @param se A \linkS4class[SingleCellExperiment]{SingleCellExperiment}.
 #'
 #' @return An \linkS4class{ExperimentColorMap} with colormaps in the
 #' \code{assay} slot synchronized to match the position of the corresponding
@@ -784,7 +759,8 @@ checkColormapCompatibility <- function(ecm, se){
 #' library(scRNAseq)
 #' sce <- ReprocessedAllenData(assays="tophat_counts")
 #' library(scater)
-#' sce <- logNormCounts(sce, exprs_values="tophat_counts")
+#' library(scrapper)
+#' sce <- normalizeRnaCounts.se(sce, assay.type = "tophat_counts")
 #' sce <- runPCA(sce)
 #' sce <- runTSNE(sce)
 #'

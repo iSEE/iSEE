@@ -9,7 +9,7 @@ synchronizeAssays(ecm, se)
 \arguments{
 \item{ecm}{An \linkS4class{ExperimentColorMap}.}
 
-\item{se}{A \linkS4class{SingleCellExperiment}.}
+\item{se}{A \linkS4class[SingleCellExperiment]{SingleCellExperiment}.}
 }
 \value{
 An \linkS4class{ExperimentColorMap} with colormaps in the
@@ -20,7 +20,7 @@ assay in the SingleCellExperiment.
 This function returns an updated \linkS4class{ExperimentColorMap}
 in which colormaps in the \code{assays} slot
 are ordered to match the position of their corresponding
-assay in the \linkS4class{SingleCellExperiment} object.
+assay in the \linkS4class[SingleCellExperiment]{SingleCellExperiment} object.
 Assays in the SingleCellExperiment that do not have a match
 in the ExperimentColorMap are assigned the appropriate default colormap.
 }
@@ -87,7 +87,8 @@ ecm <- ExperimentColorMap(
 library(scRNAseq)
 sce <- ReprocessedAllenData(assays="tophat_counts")
 library(scater)
-sce <- logNormCounts(sce, exprs_values="tophat_counts")
+library(scrapper)
+sce <- normalizeRnaCounts.se(sce, assay.type = "tophat_counts")
 sce <- runPCA(sce)
 sce <- runTSNE(sce)
 

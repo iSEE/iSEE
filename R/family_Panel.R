@@ -42,7 +42,7 @@
 #' Each element of this list corresponds to one saved selection in the current panel.
 #' Defaults to an empty list.
 #' \item \code{VersionInfo}, a named list of \link{package_version} objects specifying the versions of packages used to create a given \linkS4class{Panel} instance.
-#' This information is used to inform \code{\link{updateObject}} of any updates that need to be applied.
+#' This information is used to inform \code{\link[BiocGenerics:updateObject]{updateObject}} of any updates that need to be applied.
 #' By default, it is filled with a single \code{"iSEE"} entry containing the current version of \pkg{iSEE}.
 #' }
 #'
@@ -61,7 +61,7 @@
 #'
 #' For setting up data values:
 #' \itemize{
-#' \item \code{\link{.refineParameters}(x, se)} calls \code{\link{updateObject}(x)}.
+#' \item \code{\link{.refineParameters}(x, se)} calls \code{\link[BiocGenerics:updateObject]{updateObject}(x)}.
 #' If \code{x} is up to date, this operation is a no-op and returns \code{x} without modification.
 #' \item \code{\link{.cacheCommonInfo}(x, se)} is a no-op, returning \code{se} without modification.
 #' }
@@ -125,34 +125,7 @@
 #' \linkS4class{DotPlot} and \linkS4class{Table}, for examples of direct subclasses.
 #'
 #' @name Panel-class
-#' @aliases
-#' initialize,Panel-method
-#' [[,Panel-method
-#' [[<-,Panel-method
-#' [[,Panel,ANY,ANY-method
-#' [[<-,Panel,ANY,ANY-method
-#' show,Panel-method
-#' .defineInterface,Panel-method
-#' .refineParameters,Panel-method
-#' .cacheCommonInfo,Panel-method
-#' .createObservers,Panel-method
-#' .hideInterface,Panel-method
-#' .defineDataInterface,Panel-method
-#' .renderOutput,Panel-method
-#' .exportOutput,Panel-method
-#' .multiSelectionRestricted,Panel-method
-#' .multiSelectionDimension,Panel-method
-#' .multiSelectionClear,Panel-method
-#' .multiSelectionActive,Panel-method
-#' .multiSelectionInvalidated,Panel-method
-#' .multiSelectionAvailable,Panel-method
-#' .multiSelectionResponsive,Panel-method
-#' .isBrushable,Panel-method
-#' .singleSelectionDimension,Panel-method
-#' .singleSelectionValue,Panel-method
-#' .singleSelectionSlots,Panel-method
-#' .definePanelTour,Panel-method
-#' updateObject,Panel-method
+#' @aliases initialize,Panel-method [[,Panel-method [[<-,Panel-method [[,Panel,ANY,ANY-method [[<-,Panel,ANY,ANY-method show,Panel-method .defineInterface,Panel-method .refineParameters,Panel-method .cacheCommonInfo,Panel-method .createObservers,Panel-method .hideInterface,Panel-method .defineDataInterface,Panel-method .renderOutput,Panel-method .exportOutput,Panel-method .multiSelectionRestricted,Panel-method .multiSelectionDimension,Panel-method .multiSelectionClear,Panel-method .multiSelectionActive,Panel-method .multiSelectionInvalidated,Panel-method .multiSelectionAvailable,Panel-method .multiSelectionResponsive,Panel-method .isBrushable,Panel-method .singleSelectionDimension,Panel-method .singleSelectionValue,Panel-method .singleSelectionSlots,Panel-method .definePanelTour,Panel-method updateObject,Panel-method
 NULL
 
 #' @export
